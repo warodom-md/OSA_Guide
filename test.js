@@ -14,7 +14,7 @@ const document = { getElementById: id => els[id] || (els[id] = el()), createElem
 const ctx = vm.createContext({ document, window: { scrollTo() {}, scrollY: 0, print() {} }, navigator: { language: 'en' }, localStorage: { getItem(k) { return store[k] ?? null; }, setItem(k, v) { store[k] = String(v); } }, scrollTo() {}, addEventListener() {}, innerWidth: 1000, scrollY: 0, matchMedia: () => ({ matches: false }), getSelection: () => ({}), console });
 vm.runInContext(code + `
 ;globalThis.__T={GROUPS,TX,SCR,PSGTEST,PSGDEF,COMPL,AASM_DX,AASM_PAP,AASM_OA,AASM_SURG,AASM_FU,THAIABOUT,STOPQ,ESSQ,ESSOPT,BERQ,PF,UI,CHANGELOG,DONATE,
- HAND,handoutHtml,handoutText,handModal,PF2,VERSION,thaiDate,changelogModal,NEWB,bodyOut,bmiOf,fillStopFromBody,resetAll,saveAll,loadAll,routePrompt,GRP,TXMETA,COMPARE,FLOW,fmt,psgNums,psgOut,stopRisk,essRes,berRes,papOut,buildSummary,sendToScores,vCheck,vScore,vPsg,vTx,vSrc,strip,summaryModal,donateModal,
+ HAND,handoutHtml,handoutText,handModal,PF2,VERSION,thaiDate,changelogModal,NEWB,bodyOut,bmiOf,fillStopFromBody,resetAll,saveAll,loadAll,routePrompt,GRP,TXMETA,COMPARE,FLOW,fmt,vCompl,psgNums,psgOut,stopRisk,essRes,berRes,papOut,buildSummary,sendToScores,vCheck,vScore,vPsg,vTx,vSrc,strip,summaryModal,donateModal,
  set:(o)=>{if('body'in o)body=o.body;if('psg'in o)psg=o.psg;if('stop'in o)stop=o.stop;if('sb'in o)sbMod=o.sb;if('kku'in o)sbKku=o.kku;if('ess'in o)ess=o.ess;if('ber'in o)ber=o.ber;if('pap'in o)pap=o.pap;if('checks'in o)checks=o.checks;if('lang'in o)lang=o.lang;if('tab'in o)tab=o.tab;if('flt'in o)txFlt=o.flt;},
  get:()=>({stop,ber,fromCheck,checks,body,psg,pap,sbMod,sbKku}),render};`, ctx);
 const T = ctx.__T;
@@ -204,10 +204,22 @@ ok(T.thaiDate('November 16, 2026') === '16 พฤศจิกายน 2569', 'T
 T.set({ lang: 'en' }); const clm = T.changelogModal(); ok(/Update Changelog/.test(clm) && /Latest/.test(clm) && /New Features/.test(clm) && /v1\.0\.0/.test(clm) && /November 16, 2026/.test(clm), 'changelog pop-up (EN) has the Bronchodilator layout: title, Latest badge, New Features, version, date');
 T.set({ lang: 'th' }); const clt = T.changelogModal(); ok(/ประวัติการอัปเดต/.test(clt) && /ล่าสุด/.test(clt) && /16 พฤศจิกายน 2569/.test(clt), 'changelog pop-up (TH)'); T.set({ lang: 'en' });
 
+// ---- complications has its own guide button; orthodontics is a risk factor
+const tabKeys = T.UI.tabs.map(x => x[0]);
+ok(tabKeys.join() === 'check,score,psg,tx,compl,src', 'six guide buttons, Complications between Treatment and Sources');
+T.UI.tabs.forEach(([k, l, c, p, sh]) => { bi(l, 'tab ' + k); ok(sh && sh.en && sh.th, 'short name ' + k); });
+T.set({ lang: 'en', checks: {}, stop: {}, psg: {}, pap: {}, body: {} });
+ok(/Cardiovascular/.test(T.vCompl()) && /Does treatment prevent/.test(T.vCompl()), 'the Complications tab holds the complication rows');
+ok(!/Complications of OSA/.test(T.vCheck()), 'the Checklist no longer carries the Complications block');
+const cmItems = T.GROUPS.find(g => g[0] === 'cm')[3];
+const orth = cmItems.find(([l]) => /orthodontic/i.test(l.en));
+ok(orth && /จัดฟัน/.test(orth[0].th) && orth[1] && /braces/.test(orth[1].en) && TH.test(orth[1].th), 'history of orthodontics (จัดฟัน) is a bilingual risk factor with a note');
+ok(cmItems.indexOf(orth) === cmItems.length - 1, 'orthodontics is appended after the earlier risk factors, so saved ticks keep their keys');
+
 // ---- every tab renders in both languages without errors or stray tokens
-for (const lg of ['en', 'th']) for (const tb of ['check', 'score', 'psg', 'tx', 'src']) {
+for (const lg of ['en', 'th']) for (const tb of ['check', 'score', 'psg', 'tx', 'compl', 'src']) {
   T.set({ lang: lg, tab: tb, checks: { sx0: 1 }, stop: { 0: true }, pap: { use: 3 } });
-  let out = ''; try { out = { check: T.vCheck, score: T.vScore, psg: T.vPsg, tx: T.vTx, src: T.vSrc }[tb](); } catch (e) { fails.push('render ' + lg + '/' + tb + ': ' + e.message); continue; }
+  let out = ''; try { out = { check: T.vCheck, score: T.vScore, psg: T.vPsg, tx: T.vTx, compl: T.vCompl, src: T.vSrc }[tb](); } catch (e) { fails.push('render ' + lg + '/' + tb + ': ' + e.message); continue; }
   ok(out.length > 500 && !/undefined|NaN|\[object/.test(out), 'render ' + lg + '/' + tb + ' has stray tokens or is empty');
 }
 ok(/data-act="summary"/.test(T.strip()), 'summary button present'); ok(/data-donate-qr/.test(T.donateModal()), 'donate pop-up shows the QR');

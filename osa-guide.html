@@ -34,7 +34,7 @@ html.dark .disc{color:#fcd34d}
 .top .pill{height:28px;padding-top:0;padding-bottom:0;line-height:1;display:inline-flex;align-items:center}
 .pill.round{width:28px;height:28px;padding:0;justify-content:center;color:var(--mu)}
 .pill svg,.tile svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-nav{position:sticky;top:0;z-index:30;margin:0 -16px;padding:8px 16px;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(8px);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+nav{position:sticky;top:0;z-index:30;margin:0 -16px;padding:8px 16px;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(8px);display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
 @media(min-width:640px){nav{display:flex;flex-wrap:wrap;gap:8px}}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:6px 2px;border-radius:8px;border:1px solid var(--cd);background:var(--cb);color:var(--c);font:700 10px/1.15 inherit;font-family:inherit;cursor:pointer;box-shadow:0 1px 2px #0001;text-align:center;transition:.15s}
 .tile svg{width:16px;height:16px}
@@ -105,6 +105,8 @@ details.b>summary .sm{display:flex;gap:10px;align-items:center;min-width:0;flex:
 .pill::before,.btn::before,.jump button::before{content:'';position:absolute;inset:-6px}
 .ctl .seg button{min-height:36px}
 .sbrow .cr{display:block;font-size:13.5px;font-weight:600;color:var(--tx);margin-top:3px;line-height:1.4}.sbrow .cn{display:block;font-size:12px;color:var(--mu);margin-top:3px;line-height:1.45}.sbrow .chip{margin-left:4px;vertical-align:1px}
+@media(max-width:400px){.tile{font-size:11.5px;padding:6px 1px}.tile span{overflow-wrap:normal;word-break:normal}}
+@media(max-width:359px){.tile{font-size:9.5px}}
 .lst{list-style:none;margin:0;padding:0}.lst li{margin:0;padding:8px 0;border-top:1px solid var(--bd);line-height:1.55;font-size:13.5px}.lst li:first-child{border-top:0}.lst b{color:var(--tx)}
 .lst li.cl{margin:6px 0;padding:8px 10px;border:1px solid var(--cd);background:var(--cb);border-radius:8px}.lst li.cl b{color:var(--c)}
 .sg{display:flex;align-items:center;gap:6px;margin:14px 0 2px;font:800 11px/1.2 inherit;font-family:inherit;color:var(--c);letter-spacing:.02em}.sg:first-child{margin-top:8px}
@@ -129,7 +131,7 @@ const DONATE={qr:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAQDAwQ
  th:{btn:'สนับสนุน',title:'สนับสนุนคู่มือนี้',close:'ปิด',alt:'QR พร้อมเพย์สำหรับสนับสนุนผู้พัฒนา',intro:'คู่มือนี้ใช้ได้ฟรี หากเป็นประโยชน์ต่อการทำงาน สามารถสนับสนุนการพัฒนาได้โดยสแกน QR พร้อมเพย์นี้ด้วยแอปธนาคาร',scan:'สแกนด้วยแอปธนาคารของไทย (พร้อมเพย์ / Thai QR Payment)',note:'การสนับสนุนเป็นความสมัครใจ และไม่มีผลต่อเนื้อหาของคู่มือ'}};
 const HEART='<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>';
 let donateOpen=false;
-let handOpen=false,handLang='en',confirmNew=false,body={},summaryOpen=false,pap={},fromCheck=null,sbKku=false,sbMod=false,lang='en',tab='check',stop={},ess=Array(8).fill(null),checks={},psg={},openSet=new Set(['sx','stop','psgin','map','src0','src1','src2','src3','src4','src5']),modal=null;
+let handOpen=false,handLang='en',confirmNew=false,body={},summaryOpen=false,pap={},fromCheck=null,sbKku=false,sbMod=false,lang='en',tab='check',stop={},ess=Array(8).fill(null),checks={},psg={},openSet=new Set(['compl','sx','stop','psgin','map','src0','src1','src2','src3','src4','src5']),modal=null;
 try{lang=localStorage.getItem('osa-lang')||'en';checks=JSON.parse(localStorage.getItem('osa-checks')||'{}')}catch(e){}
 const t=o=>o[lang]||o.en;
 const save=()=>{try{localStorage.setItem('osa-checks',JSON.stringify(checks));localStorage.setItem('osa-lang',lang)}catch(e){}};
@@ -139,7 +141,7 @@ short:a('OSA Guide','คู่มือ OSA'),
 title:a('OSA Guide','คู่มือโรคหยุดหายใจขณะหลับ (OSA)'),
 sub:a('Obstructive sleep apnoea — checklist, screening, polysomnogram, treatment','Obstructive sleep apnoea — เช็กลิสต์ การคัดกรอง ผลตรวจการนอนหลับ การรักษา'),
 disc:a('Decision support only, not a substitute for clinical judgement','เป็นเครื่องมือช่วยตัดสินใจเท่านั้น ไม่ทดแทนดุลยพินิจทางคลินิก'),
-tabs:[['check',a('Checklist','เช็กลิสต์'),'emerald','<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',a('Check','เช็ก')],['score',a('Screening scores','คะแนนคัดกรอง'),'violet','<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',a('Scores','คะแนน')],['psg',a('Polysomnogram','ผลตรวจการนอนหลับ'),'sky','<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',a('PSG','PSG')],['tx',a('Treatment','การรักษา'),'teal','<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',a('Treat','รักษา')],['src',a('Sources','แหล่งอ้างอิง'),'slate','<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',a('Sources','อ้างอิง')]],
+tabs:[['check',a('Checklist','เช็กลิสต์'),'emerald','<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',a('Check','เช็ก')],['score',a('Screening scores','คะแนนคัดกรอง'),'violet','<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',a('Scores','คะแนน')],['psg',a('Polysomnogram','ผลตรวจการนอนหลับ'),'sky','<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',a('PSG','PSG')],['tx',a('Treatment','การรักษา'),'teal','<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',a('Treat','รักษา')],['compl',a('Complications of OSA','ภาวะแทรกซ้อนของ OSA'),'rose','<path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',a('Compl.','แทรกซ้อน')],['src',a('Sources','แหล่งอ้างอิง'),'slate','<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',a('Sources','อ้างอิง')]],
 reset:a('Clear all','ล้างทั้งหมด'),
 };
 
@@ -191,7 +193,8 @@ const GROUPS=[
  [a('Depression','ภาวะซึมเศร้า')],
  [a('Hypertension or pre-eclampsia in pregnancy','ความดันสูงขณะตั้งครรภ์หรือครรภ์เป็นพิษ')],
  [a('Previous difficult intubation','เคยใส่ท่อช่วยหายใจยาก')],
- [a('Family history of OSA, or a craniofacial syndrome (Down, Treacher Collins, Apert, achondroplasia, Pierre Robin)','ประวัติครอบครัวเป็น OSA หรือกลุ่มอาการความผิดปกติใบหน้า-กะโหลก (Down, Treacher Collins, Apert, achondroplasia, Pierre Robin)')]]],
+ [a('Family history of OSA, or a craniofacial syndrome (Down, Treacher Collins, Apert, achondroplasia, Pierre Robin)','ประวัติครอบครัวเป็น OSA หรือกลุ่มอาการความผิดปกติใบหน้า-กะโหลก (Down, Treacher Collins, Apert, achondroplasia, Pierre Robin)')],
+ [a("History of orthodontic treatment or braces (จัดฟัน)","ประวัติการจัดฟัน (orthodontics)"),a("Ask about braces and tooth extraction for braces: they can change jaw and airway shape and matter when planning an oral appliance (the KKU lecture shows braces and edentulous cases, slide 31). Whether orthodontic treatment itself changes OSA risk is not settled.","ถามเรื่องการจัดฟันและการถอนฟันเพื่อจัดฟัน อาจเปลี่ยนรูปร่างขากรรไกรและทางเดินหายใจ และมีผลต่อการวางแผนอุปกรณ์ในช่องปาก (การบรรยาย KKU แสดงกรณีจัดฟันและไม่มีฟัน สไลด์ 31) ส่วนการจัดฟันเองเปลี่ยนความเสี่ยง OSA หรือไม่ ยังไม่ชัดเจน")]]],
 ['rf','orange',a('Red flags — act sooner / choose in-lab PSG','สัญญาณเตือน — รีบดำเนินการ / เลือก PSG ในห้องปฏิบัติการ'),[
  [a('Drowsy driving, or safety-critical job (driver, pilot, machinery)','ง่วงขณะขับรถ หรืออาชีพเสี่ยง (คนขับ นักบิน เครื่องจักร)')],
  [a('Awake SpO₂ < 94 % or serum HCO₃ ≥ 27 (think obesity hypoventilation)','SpO₂ ขณะตื่น < 94 % หรือ HCO₃ ≥ 27 (นึกถึง obesity hypoventilation)')],
@@ -446,7 +449,8 @@ const thaiDate=d=>{const m=/^(\w+) (\d+), (\d{4})$/.exec(d);return m&&TH_MONTHS[
 /* one entry per day, newest first; a new day gets a new version (see the Bronchodilator Guide) */
 const CHANGELOG=[
  {version:'1.1.0',date:'November 19, 2026',
-  features:[a("Checklist: dizziness or vertigo (BPPV) added to the daytime symptoms, from the same KKU lecture.","เช็กลิสต์: เพิ่มอาการเวียนศีรษะหรือบ้านหมุน (BPPV) ในอาการตอนกลางวัน จากการบรรยาย KKU เดียวกัน"),
+  features:[a("\"Complications of OSA\" moved out of the Checklist into its own guide button (Compl.), and \"History of orthodontic treatment or braces (จัดฟัน)\" added to the risk factors.","ย้าย \"ภาวะแทรกซ้อนของ OSA\" ออกจากเช็กลิสต์เป็นปุ่มคู่มือของตัวเอง (แทรกซ้อน) และเพิ่ม \"ประวัติการจัดฟัน\" ในปัจจัยเสี่ยง"),
+   a("Checklist: dizziness or vertigo (BPPV) added to the daytime symptoms, from the same KKU lecture.","เช็กลิสต์: เพิ่มอาการเวียนศีรษะหรือบ้านหมุน (BPPV) ในอาการตอนกลางวัน จากการบรรยาย KKU เดียวกัน"),
    a("Checklist symptoms updated from the KKU lecture slide \"OSA symptoms\": snoring or stridor, pseudo-PND, breathlessness with no other cause, insomnia, headache pattern, daytime sleepiness and nocturia, each with a short note (for example 80 % of OSA patients snore, 30–50 % have insomnia).","อัปเดตอาการในเช็กลิสต์ตามสไลด์ KKU \"OSA symptoms\": กรนหรือ stridor, pseudo-PND, หอบเหนื่อยโดยไม่มีสาเหตุอื่น, นอนไม่หลับ, ลักษณะปวดศีรษะ, ง่วงตอนกลางวัน และปัสสาวะกลางคืน พร้อมหมายเหตุสั้นๆ (เช่น ผู้ป่วย OSA 80 % กรน 30–50 % นอนไม่หลับ)")],
   bugs:[]},
  {version:'1.0.0',date:'November 16, 2026',
@@ -691,6 +695,9 @@ function papBlock(){
  return det('papchk','indigo',t(a("PAP follow-up check","ตรวจติดตามการใช้ PAP")),'<p class="note" style="margin:6px 0">'+t(a("Enter the machine download. Targets from the Thai guideline (pp. 104–105, 116); AASM asks for follow-up with objective efficacy and usage data.","ใส่ข้อมูลจากเครื่อง เป้าหมายตามแนวทางไทย (หน้า 104–105, 116) AASM แนะนำให้ติดตามโดยใช้ข้อมูลประสิทธิผลและการใช้งานเชิงวัตถุ"))+'</p><div class="grid">'+f('use',a("Average use (h/night, all days)","ใช้เฉลี่ย (ชม./คืน นับทุกวัน)"))+f('pct',a("Nights used ≥ 4 h (%)","คืนที่ใช้ ≥ 4 ชม. (%)"))+f('rah',a("Residual AHI","AHI ที่เหลือ"))+sel('leak',a("Leak","ลมรั่ว"),[['ok',a("Acceptable","ยอมรับได้")],['high',a("High","สูง")]])+sel('sl',a("Residual sleepiness","ความง่วงที่เหลือ"),[['none',a("None","ไม่มี")],['persists',a("Persists","ยังมี")]])+'</div><div id="papout">'+papOut()+'</div>','',{icon:IC.clip,sub:t(a('Use, residual AHI, leak, sleepiness: what to do next','การใช้ AHI ที่เหลือ ลมรั่ว ความง่วง: ควรทำอะไรต่อ')),badges:'<span class="chip emerald">TH</span><span class="chip sky">AASM</span>'});
 }
 
+function vCompl(){
+ return det('compl','rose',t(a('Complications of OSA','ภาวะแทรกซ้อนของ OSA')),`<p class="note" style="margin:6px 0">${t(a('For awareness. Compiled from general medical knowledge plus the sources named in each line; only those lines were checked against a source here.','เพื่อให้ตระหนัก รวบรวมจากความรู้ทางการแพทย์ทั่วไปและแหล่งที่ระบุในแต่ละข้อ เฉพาะข้อที่ระบุแหล่งเท่านั้นที่ตรวจเทียบกับแหล่งแล้ว'))}</p>`+lis(COMPL));
+}
 function vCheck(){
  let tot=0,all=0;
  const bl=GROUPS.map(([k,c,ti,items])=>{
@@ -707,8 +714,7 @@ function vCheck(){
   else if(night+day+sg+cm>=3){c='indigo';msg=t(a('A few features: consider STOP-Bang and Epworth to decide on testing.','พบบางข้อ: พิจารณาทำ STOP-Bang และ Epworth เพื่อตัดสินใจส่งตรวจ'))}
   else{c='slate';msg=t(a('Few features ticked: this alone neither rules OSA in nor out.','ติ๊กน้อยข้อ: ข้อมูลนี้อย่างเดียวไม่ได้ยืนยันหรือตัด OSA'))}
  }
- const cx=det('compl','rose',t(a('Complications of OSA','ภาวะแทรกซ้อนของ OSA')),`<p class="note" style="margin:6px 0">${t(a('For awareness, not counted in the checklist. Compiled from general medical knowledge plus the sources named in each line; only those lines were checked against a source here.','เพื่อให้ตระหนัก ไม่นับรวมในเช็กลิสต์ รวบรวมจากความรู้ทางการแพทย์ทั่วไปและแหล่งที่ระบุในแต่ละข้อ เฉพาะข้อที่ระบุแหล่งเท่านั้นที่ตรวจเทียบกับแหล่งแล้ว'))}</p>`+lis(COMPL));
- return `<div class="res ${c}" style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><div><b>${tot}/${all}</b> ${t(a('items ticked','ข้อที่ติ๊ก'))}<small>${msg}</small></div><div style="display:flex;flex-direction:column;gap:6px;flex:0 0 auto"><button class="btn" data-act="tostop" style="color:var(--ac);border-color:var(--ac)" title="${t(a('Copy matching ticks into STOP-Bang and Berlin','คัดลอกข้อที่ตรงไปยัง STOP-Bang และ Berlin'))}">${t(a('Use in scores →','ใช้ในคะแนน →'))}</button><button class="btn" data-act="clear">${t(UI.reset)}</button></div></div>`+bl+cx;
+ return `<div class="res ${c}" style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><div><b>${tot}/${all}</b> ${t(a('items ticked','ข้อที่ติ๊ก'))}<small>${msg}</small></div><div style="display:flex;flex-direction:column;gap:6px;flex:0 0 auto"><button class="btn" data-act="tostop" style="color:var(--ac);border-color:var(--ac)" title="${t(a('Copy matching ticks into STOP-Bang and Berlin','คัดลอกข้อที่ตรงไปยัง STOP-Bang และ Berlin'))}">${t(a('Use in scores →','ใช้ในคะแนน →'))}</button><button class="btn" data-act="clear">${t(UI.reset)}</button></div></div>`+bl;
 }
 function berBlock(){
  const r=berRes();
@@ -912,7 +918,7 @@ function vSrc(){
  return '<p class="note" style="margin:10px 0 0">'+t(a('Grouped by topic. The lines in this app were not re-verified line by line against the original documents; the AASM recommendations come from the PubMed abstracts. Check the current guideline and local availability before acting. N/A is shown wherever data are missing.','จัดกลุ่มตามหัวข้อ ข้อความในแอปนี้ยังไม่ได้ตรวจเทียบทีละบรรทัดกับเอกสารต้นฉบับ คำแนะนำ AASM มาจากบทคัดย่อใน PubMed โปรดตรวจแนวทางล่าสุดและความพร้อมใช้ในประเทศก่อนใช้ ข้อมูลที่ไม่มีแสดงเป็น N/A'))+'</p>'+blocks;
 }
 const narrow=()=>innerWidth<640;
-const VIEW={check:vCheck,score:vScore,psg:vPsg,tx:vTx,src:vSrc};
+const VIEW={check:vCheck,score:vScore,psg:vPsg,tx:vTx,compl:vCompl,src:vSrc};
 
 function render(){
  const y=window.scrollY;
