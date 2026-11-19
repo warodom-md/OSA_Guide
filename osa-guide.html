@@ -194,7 +194,12 @@ const GROUPS=[
  [a('Hypertension or pre-eclampsia in pregnancy','ความดันสูงขณะตั้งครรภ์หรือครรภ์เป็นพิษ')],
  [a('Previous difficult intubation','เคยใส่ท่อช่วยหายใจยาก')],
  [a('Family history of OSA, or a craniofacial syndrome (Down, Treacher Collins, Apert, achondroplasia, Pierre Robin)','ประวัติครอบครัวเป็น OSA หรือกลุ่มอาการความผิดปกติใบหน้า-กะโหลก (Down, Treacher Collins, Apert, achondroplasia, Pierre Robin)')],
- [a("History of orthodontic treatment or braces (จัดฟัน)","ประวัติการจัดฟัน (orthodontics)"),a("Ask about braces and tooth extraction for braces: they can change jaw and airway shape and matter when planning an oral appliance (the KKU lecture shows braces and edentulous cases, slide 31). Whether orthodontic treatment itself changes OSA risk is not settled.","ถามเรื่องการจัดฟันและการถอนฟันเพื่อจัดฟัน อาจเปลี่ยนรูปร่างขากรรไกรและทางเดินหายใจ และมีผลต่อการวางแผนอุปกรณ์ในช่องปาก (การบรรยาย KKU แสดงกรณีจัดฟันและไม่มีฟัน สไลด์ 31) ส่วนการจัดฟันเองเปลี่ยนความเสี่ยง OSA หรือไม่ ยังไม่ชัดเจน")]]],
+ [a("History of orthodontic treatment or braces (จัดฟัน)","ประวัติการจัดฟัน (orthodontics)"),a("Ask about braces and tooth extraction for braces: they can change jaw and airway shape and matter when planning an oral appliance (the KKU lecture shows braces and edentulous cases, slide 31). Whether orthodontic treatment itself changes OSA risk is not settled.","ถามเรื่องการจัดฟันและการถอนฟันเพื่อจัดฟัน อาจเปลี่ยนรูปร่างขากรรไกรและทางเดินหายใจ และมีผลต่อการวางแผนอุปกรณ์ในช่องปาก (การบรรยาย KKU แสดงกรณีจัดฟันและไม่มีฟัน สไลด์ 31) ส่วนการจัดฟันเองเปลี่ยนความเสี่ยง OSA หรือไม่ ยังไม่ชัดเจน")]],
+  [[a("Heart and blood vessels","หัวใจและหลอดเลือด"),[0,1,2,3,5]],
+  [a("Metabolic and hormonal","เมแทบอลิกและฮอร์โมน"),[4,6,9]],
+  [a("Lungs, kidneys and mood","ปอด ไต และอารมณ์"),[10,11,12]],
+  [a("Person and habits","ลักษณะของผู้ป่วยและพฤติกรรม"),[7,13,8]],
+  [a("Airway, jaw and family","ทางเดินหายใจ ขากรรไกร และครอบครัว"),[14,15,16]]]],
 ['rf','orange',a('Red flags — act sooner / choose in-lab PSG','สัญญาณเตือน — รีบดำเนินการ / เลือก PSG ในห้องปฏิบัติการ'),[
  [a('Drowsy driving, or safety-critical job (driver, pilot, machinery)','ง่วงขณะขับรถ หรืออาชีพเสี่ยง (คนขับ นักบิน เครื่องจักร)')],
  [a('Awake SpO₂ < 94 % or serum HCO₃ ≥ 27 (think obesity hypoventilation)','SpO₂ ขณะตื่น < 94 % หรือ HCO₃ ≥ 27 (นึกถึง obesity hypoventilation)')],
@@ -449,7 +454,8 @@ const thaiDate=d=>{const m=/^(\w+) (\d+), (\d{4})$/.exec(d);return m&&TH_MONTHS[
 /* one entry per day, newest first; a new day gets a new version (see the Bronchodilator Guide) */
 const CHANGELOG=[
  {version:'1.1.0',date:'November 19, 2026',
-  features:[a("\"Complications of OSA\" moved out of the Checklist into its own guide button (Compl.), and \"History of orthodontic treatment or braces (จัดฟัน)\" added to the risk factors.","ย้าย \"ภาวะแทรกซ้อนของ OSA\" ออกจากเช็กลิสต์เป็นปุ่มคู่มือของตัวเอง (แทรกซ้อน) และเพิ่ม \"ประวัติการจัดฟัน\" ในปัจจัยเสี่ยง"),
+  features:[a("Risk factors & comorbidities are grouped: heart and blood vessels, metabolic and hormonal, lungs/kidneys/mood, person and habits, airway/jaw/family.","จัดกลุ่มปัจจัยเสี่ยงและโรคร่วม: หัวใจและหลอดเลือด เมแทบอลิกและฮอร์โมน ปอด ไต และอารมณ์ ลักษณะของผู้ป่วยและพฤติกรรม ทางเดินหายใจ ขากรรไกร และครอบครัว"),
+   a("\"Complications of OSA\" moved out of the Checklist into its own guide button (Compl.), and \"History of orthodontic treatment or braces (จัดฟัน)\" added to the risk factors.","ย้าย \"ภาวะแทรกซ้อนของ OSA\" ออกจากเช็กลิสต์เป็นปุ่มคู่มือของตัวเอง (แทรกซ้อน) และเพิ่ม \"ประวัติการจัดฟัน\" ในปัจจัยเสี่ยง"),
    a("Checklist: dizziness or vertigo (BPPV) added to the daytime symptoms, from the same KKU lecture.","เช็กลิสต์: เพิ่มอาการเวียนศีรษะหรือบ้านหมุน (BPPV) ในอาการตอนกลางวัน จากการบรรยาย KKU เดียวกัน"),
    a("Checklist symptoms updated from the KKU lecture slide \"OSA symptoms\": snoring or stridor, pseudo-PND, breathlessness with no other cause, insomnia, headache pattern, daytime sleepiness and nocturia, each with a short note (for example 80 % of OSA patients snore, 30–50 % have insomnia).","อัปเดตอาการในเช็กลิสต์ตามสไลด์ KKU \"OSA symptoms\": กรนหรือ stridor, pseudo-PND, หอบเหนื่อยโดยไม่มีสาเหตุอื่น, นอนไม่หลับ, ลักษณะปวดศีรษะ, ง่วงตอนกลางวัน และปัสสาวะกลางคืน พร้อมหมายเหตุสั้นๆ (เช่น ผู้ป่วย OSA 80 % กรน 30–50 % นอนไม่หลับ)")],
   bugs:[]},
@@ -700,9 +706,11 @@ function vCompl(){
 }
 function vCheck(){
  let tot=0,all=0;
- const bl=GROUPS.map(([k,c,ti,items])=>{
+ const bl=GROUPS.map(([k,c,ti,items,subs])=>{
   const n=items.filter((_,i)=>checks[k+i]).length;tot+=n;all+=items.length;
-  return det(k,c,t(ti),items.map(([l,hint],i)=>`<label class="ck"><input type="checkbox" data-ck="${k+i}"${checks[k+i]?' checked':''}><span>${t(l)}${hint?`<small>${t(hint)}</small>`:''}</span></label>`).join(''),`${n}/${items.length}`);
+  const row=(i)=>{const [l,hint]=items[i];return `<label class="ck"><input type="checkbox" data-ck="${k+i}"${checks[k+i]?' checked':''}><span>${t(l)}${hint?`<small>${t(hint)}</small>`:''}</span></label>`};
+  const body=subs?subs.map(([st,ix])=>`<div class="sg">${t(st)}</div>`+ix.map(row).join('')).join(''):items.map((_,i)=>row(i)).join('');
+  return det(k,c,t(ti),body,`${n}/${items.length}`);
  }).join('');
  const cnt=g=>GROUPS.find(x=>x[0]===g)[3].filter((_,i)=>checks[g+i]).length;
  const night=cnt('sx'),day=cnt('dx'),sg=cnt('sg'),cm=cnt('cm'),rf=cnt('rf');

@@ -216,6 +216,17 @@ const orth = cmItems.find(([l]) => /orthodontic/i.test(l.en));
 ok(orth && /จัดฟัน/.test(orth[0].th) && orth[1] && /braces/.test(orth[1].en) && TH.test(orth[1].th), 'history of orthodontics (จัดฟัน) is a bilingual risk factor with a note');
 ok(cmItems.indexOf(orth) === cmItems.length - 1, 'orthodontics is appended after the earlier risk factors, so saved ticks keep their keys');
 
+// ---- risk factors and comorbidities are grouped, with every item in exactly one group
+const cmG = T.GROUPS.find(g => g[0] === 'cm'), subs = cmG[4];
+ok(Array.isArray(subs) && subs.length >= 4, 'risk factors have sub-groups');
+subs.forEach(([st, ix], i) => bi(st, 'risk sub-group ' + i));
+const flat = subs.flatMap(([st, ix]) => ix).sort((a, b) => a - b);
+ok(flat.length === cmG[3].length && flat.every((v, i) => v === i), 'each of the ' + cmG[3].length + ' risk factors sits in exactly one sub-group');
+T.set({ lang: 'en', checks: { cm1: 1, cm16: 1 } }); const cv = T.vCheck();
+ok(/Heart and blood vessels/.test(cv) && /Airway, jaw and family/.test(cv) && /data-ck="cm1" checked/.test(cv) && /data-ck="cm16" checked/.test(cv), 'grouped list keeps the original keys, so saved ticks still show');
+ok(subs.every(([st, ix]) => ix.every(i => cv.indexOf('data-ck="cm' + i + '"') > 0)), 'every risk factor is still rendered');
+T.set({ checks: {} });
+
 // ---- every tab renders in both languages without errors or stray tokens
 for (const lg of ['en', 'th']) for (const tb of ['check', 'score', 'psg', 'tx', 'compl', 'src']) {
   T.set({ lang: lg, tab: tb, checks: { sx0: 1 }, stop: { 0: true }, pap: { use: 3 } });
