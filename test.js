@@ -214,7 +214,10 @@ ok(!/Complications of OSA/.test(T.vCheck()), 'the Checklist no longer carries th
 const cmItems = T.GROUPS.find(g => g[0] === 'cm')[3];
 const orth = cmItems.find(([l]) => /orthodontic/i.test(l.en));
 ok(orth && /จัดฟัน/.test(orth[0].th) && orth[1] && /braces/.test(orth[1].en) && TH.test(orth[1].th), 'history of orthodontics (จัดฟัน) is a bilingual risk factor with a note');
-ok(cmItems.indexOf(orth) === cmItems.length - 1, 'orthodontics is appended after the earlier risk factors, so saved ticks keep their keys');
+ok(cmItems.indexOf(orth) === 16, 'orthodontics keeps key cm16, so saved ticks keep their keys');
+const gerdI = cmItems.findIndex(([l]) => /GERD/.test(l.en));
+ok(gerdI === 17 && /โรคกรดไหลย้อน/.test(cmItems[gerdI][0].th) && /OR 1.53/.test(cmItems[gerdI][1].en) && TH.test(cmItems[gerdI][1].th), 'GERD is a bilingual risk factor appended as cm17, with a sourced note');
+ok(!/lecture/i.test(orth[1].en), 'orthodontics note does not cite the lecture');
 
 // ---- risk factors and comorbidities are grouped, with every item in exactly one group
 const cmG = T.GROUPS.find(g => g[0] === 'cm'), subs = cmG[4];

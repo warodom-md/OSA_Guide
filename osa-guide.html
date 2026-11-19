@@ -131,7 +131,7 @@ const DONATE={qr:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAQDAwQ
  th:{btn:'สนับสนุน',title:'สนับสนุนคู่มือนี้',close:'ปิด',alt:'QR พร้อมเพย์สำหรับสนับสนุนผู้พัฒนา',intro:'คู่มือนี้ใช้ได้ฟรี หากเป็นประโยชน์ต่อการทำงาน สามารถสนับสนุนการพัฒนาได้โดยสแกน QR พร้อมเพย์นี้ด้วยแอปธนาคาร',scan:'สแกนด้วยแอปธนาคารของไทย (พร้อมเพย์ / Thai QR Payment)',note:'การสนับสนุนเป็นความสมัครใจ และไม่มีผลต่อเนื้อหาของคู่มือ'}};
 const HEART='<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>';
 let donateOpen=false;
-let handOpen=false,handLang='en',confirmNew=false,body={},summaryOpen=false,pap={},fromCheck=null,sbKku=false,sbMod=false,lang='en',tab='check',stop={},ess=Array(8).fill(null),checks={},psg={},openSet=new Set(['compl','sx','stop','psgin','map','src0','src1','src2','src3','src4','src5']),modal=null;
+let handOpen=false,handLang='en',confirmNew=false,body={},summaryOpen=false,pap={},fromCheck=null,sbKku=false,sbMod=false,lang='en',tab='check',stop={},ess=Array(8).fill(null),checks={},psg={},openSet=new Set(['compl','sx','stop','psgin','map','src0','src1','src2','src3','src4','src5','src6']),modal=null;
 try{lang=localStorage.getItem('osa-lang')||'en';checks=JSON.parse(localStorage.getItem('osa-checks')||'{}')}catch(e){}
 const t=o=>o[lang]||o.en;
 const save=()=>{try{localStorage.setItem('osa-checks',JSON.stringify(checks));localStorage.setItem('osa-lang',lang)}catch(e){}};
@@ -151,7 +151,7 @@ const GROUPS=[
  [a("Loud, habitual snoring or stridor","กรนดังเป็นประจำ หรือมีเสียงหายใจดัง (stridor)"),a("80 % of OSA patients snore. Older patients often do not: they come with insomnia and frequent waking instead. (KKU 2025)","ผู้ป่วย OSA ร้อยละ 80 กรน ผู้สูงอายุมักไม่กรน แต่มาด้วยนอนไม่หลับและตื่นบ่อย (KKU 2025)")],
  [a('Witnessed apnoeas (partner sees pauses in breathing)','มีคนเห็นหยุดหายใจขณะหลับ')],
  [a('Gasping / choking arousals','สะดุ้งตื่น หายใจเฮือก สำลัก')],
- [a("Nocturia ≥ 2 per night","ปัสสาวะกลางคืน ≥ 2 ครั้ง"),a("Not normal. Also ask about drinks before bed, alcohol, diuretics, calcium-channel blockers, uncontrolled diabetes, CKD and prostate enlargement. OSA raises ANP. (KKU 2025)","ไม่ใช่เรื่องปกติ ถามเรื่องดื่มน้ำก่อนนอน แอลกอฮอล์ ยาขับปัสสาวะ ยา CCB เบาหวานคุมไม่ดี โรคไตเรื้อรัง ต่อมลูกหมากโต OSA ทำให้ ANP สูง (KKU 2025)")],
+ [a("Nocturia ≥ 1 per night","ปัสสาวะกลางคืน ≥ 1 ครั้ง"),a("Not normal. Also ask about drinks before bed, alcohol, diuretics, calcium-channel blockers, uncontrolled diabetes, hypokalaemia (check potassium, especially on diuretics), CKD and prostate enlargement. OSA raises ANP. (KKU 2025)","ไม่ใช่เรื่องปกติ ถามเรื่องดื่มน้ำก่อนนอน แอลกอฮอล์ ยาขับปัสสาวะ ยา CCB เบาหวานคุมไม่ดี ภาวะโพแทสเซียมในเลือดต่ำ (ตรวจโพแทสเซียม โดยเฉพาะผู้ที่ใช้ยาขับปัสสาวะ) โรคไตเรื้อรัง ต่อมลูกหมากโต OSA ทำให้ ANP สูง (KKU 2025)")],
  [a('Restless, fragmented sleep; night sweats','นอนไม่สนิท ตื่นบ่อย เหงื่อออกกลางคืน')],
  [a('Dry mouth / sore throat on waking','ปากคอแห้งตอนตื่น')],
  [a('Night-time reflux','กรดไหลย้อนตอนกลางคืน')],
@@ -194,10 +194,11 @@ const GROUPS=[
  [a('Hypertension or pre-eclampsia in pregnancy','ความดันสูงขณะตั้งครรภ์หรือครรภ์เป็นพิษ')],
  [a('Previous difficult intubation','เคยใส่ท่อช่วยหายใจยาก')],
  [a('Family history of OSA, or a craniofacial syndrome (Down, Treacher Collins, Apert, achondroplasia, Pierre Robin)','ประวัติครอบครัวเป็น OSA หรือกลุ่มอาการความผิดปกติใบหน้า-กะโหลก (Down, Treacher Collins, Apert, achondroplasia, Pierre Robin)')],
- [a("History of orthodontic treatment or braces (จัดฟัน)","ประวัติการจัดฟัน (orthodontics)"),a("Ask about braces and tooth extraction for braces: they can change jaw and airway shape and matter when planning an oral appliance (the KKU lecture shows braces and edentulous cases, slide 31). Whether orthodontic treatment itself changes OSA risk is not settled.","ถามเรื่องการจัดฟันและการถอนฟันเพื่อจัดฟัน อาจเปลี่ยนรูปร่างขากรรไกรและทางเดินหายใจ และมีผลต่อการวางแผนอุปกรณ์ในช่องปาก (การบรรยาย KKU แสดงกรณีจัดฟันและไม่มีฟัน สไลด์ 31) ส่วนการจัดฟันเองเปลี่ยนความเสี่ยง OSA หรือไม่ ยังไม่ชัดเจน")]],
+ [a("History of orthodontic treatment or braces (จัดฟัน)","ประวัติการจัดฟัน (orthodontics)"),a("Ask about braces and tooth extraction for braces: they can change jaw and airway shape and matter when planning an oral appliance. No study found shows that past braces raise OSA risk, and reports on whether extractions narrow the airway disagree (low-quality evidence, mostly children).","ถามเรื่องการจัดฟันและการถอนฟันเพื่อจัดฟัน อาจเปลี่ยนรูปร่างขากรรไกรและทางเดินหายใจ และมีผลต่อการวางแผนอุปกรณ์ในช่องปาก ยังไม่พบการศึกษาที่แสดงว่าเคยจัดฟันเพิ่มความเสี่ยง OSA และรายงานเรื่องการถอนฟันทำให้ทางเดินหายใจแคบลงหรือไม่ยังขัดแย้งกัน (หลักฐานคุณภาพต่ำ ส่วนมากในเด็ก)")],
+ [a("Gastro-oesophageal reflux disease (GERD)","โรคกรดไหลย้อน (GERD)"),a("Meta-analyses link GERD with OSA (OR 1.53 in one; RR 1.23, not significant, in another), but GERD did not track with OSA severity (AHI). Night-time reflux is also on the symptom list.","การวิเคราะห์อภิมานพบว่า GERD สัมพันธ์กับ OSA (OR 1.53 ในฉบับหนึ่ง; RR 1.23 ไม่มีนัยสำคัญในอีกฉบับ) แต่ GERD ไม่สัมพันธ์กับความรุนแรงของ OSA (AHI) อาการกรดไหลย้อนตอนกลางคืนอยู่ในรายการอาการด้วย")]],
   [[a("Heart and blood vessels","หัวใจและหลอดเลือด"),[0,1,2,3,5]],
   [a("Metabolic and hormonal","เมแทบอลิกและฮอร์โมน"),[4,6,9]],
-  [a("Lungs, kidneys and mood","ปอด ไต และอารมณ์"),[10,11,12]],
+  [a("Lungs, gut, kidneys and mood","ปอด ทางเดินอาหาร ไต และอารมณ์"),[10,17,11,12]],
   [a("Person and habits","ลักษณะของผู้ป่วยและพฤติกรรม"),[7,13,8]],
   [a("Airway, jaw and family","ทางเดินหายใจ ขากรรไกร และครอบครัว"),[14,15,16]]]],
 ['rf','orange',a('Red flags — act sooner / choose in-lab PSG','สัญญาณเตือน — รีบดำเนินการ / เลือก PSG ในห้องปฏิบัติการ'),[
@@ -454,7 +455,9 @@ const thaiDate=d=>{const m=/^(\w+) (\d+), (\d{4})$/.exec(d);return m&&TH_MONTHS[
 /* one entry per day, newest first; a new day gets a new version (see the Bronchodilator Guide) */
 const CHANGELOG=[
  {version:'1.1.0',date:'November 19, 2026',
-  features:[a("Risk factors & comorbidities are grouped: heart and blood vessels, metabolic and hormonal, lungs/kidneys/mood, person and habits, airway/jaw/family.","จัดกลุ่มปัจจัยเสี่ยงและโรคร่วม: หัวใจและหลอดเลือด เมแทบอลิกและฮอร์โมน ปอด ไต และอารมณ์ ลักษณะของผู้ป่วยและพฤติกรรม ทางเดินหายใจ ขากรรไกร และครอบครัว"),
+  features:[a("Nocturia threshold is now ≥ 1 per night (any is abnormal), and hypokalaemia is listed among its possible causes.","เกณฑ์ปัสสาวะกลางคืนเป็น ≥ 1 ครั้งต่อคืน (มีก็ถือว่าผิดปกติ) และเพิ่มภาวะโพแทสเซียมต่ำเป็นสาเหตุที่เป็นไปได้"),
+   a("Added GERD to the risk factors and comorbidities (lungs, gut, kidneys and mood group). The orthodontics note now cites published papers instead of the lecture; the evidence is weak and the note says so.","เพิ่ม GERD ในปัจจัยเสี่ยงและโรคร่วม (กลุ่มปอด ทางเดินอาหาร ไต และอารมณ์) หมายเหตุเรื่องการจัดฟันอ้างอิงงานวิจัยที่ตีพิมพ์แทนสไลด์บรรยาย และระบุว่าหลักฐานยังอ่อน"),
+   a("Risk factors & comorbidities are grouped: heart and blood vessels, metabolic and hormonal, lungs/kidneys/mood, person and habits, airway/jaw/family.","จัดกลุ่มปัจจัยเสี่ยงและโรคร่วม: หัวใจและหลอดเลือด เมแทบอลิกและฮอร์โมน ปอด ไต และอารมณ์ ลักษณะของผู้ป่วยและพฤติกรรม ทางเดินหายใจ ขากรรไกร และครอบครัว"),
    a("\"Complications of OSA\" moved out of the Checklist into its own guide button (Compl.), and \"History of orthodontic treatment or braces (จัดฟัน)\" added to the risk factors.","ย้าย \"ภาวะแทรกซ้อนของ OSA\" ออกจากเช็กลิสต์เป็นปุ่มคู่มือของตัวเอง (แทรกซ้อน) และเพิ่ม \"ประวัติการจัดฟัน\" ในปัจจัยเสี่ยง"),
    a("Checklist: dizziness or vertigo (BPPV) added to the daytime symptoms, from the same KKU lecture.","เช็กลิสต์: เพิ่มอาการเวียนศีรษะหรือบ้านหมุน (BPPV) ในอาการตอนกลางวัน จากการบรรยาย KKU เดียวกัน"),
    a("Checklist symptoms updated from the KKU lecture slide \"OSA symptoms\": snoring or stridor, pseudo-PND, breathlessness with no other cause, insomnia, headache pattern, daytime sleepiness and nocturia, each with a short note (for example 80 % of OSA patients snore, 30–50 % have insomnia).","อัปเดตอาการในเช็กลิสต์ตามสไลด์ KKU \"OSA symptoms\": กรนหรือ stridor, pseudo-PND, หอบเหนื่อยโดยไม่มีสาเหตุอื่น, นอนไม่หลับ, ลักษณะปวดศีรษะ, ง่วงตอนกลางวัน และปัสสาวะกลางคืน พร้อมหมายเหตุสั้นๆ (เช่น ผู้ป่วย OSA 80 % กรน 30–50 % นอนไม่หลับ)")],
@@ -916,6 +919,12 @@ const REFS=[
   'Berlin Questionnaire. Netzer NC et al., Ann Intern Med 1999;131:485-491.']],
  ['teal',a('Other society guidelines','แนวทางสมาคมอื่น'),a('Obesity hypoventilation','Obesity hypoventilation'),'src4',[
   'Evaluation and management of obesity hypoventilation syndrome (American Thoracic Society). Mokhlesi B et al., Am J Respir Crit Care Med 2019;200:e6-e24. '+lnk('https://doi.org/10.1164/rccm.201905-1071ST','doi:10.1164/rccm.201905-1071ST')]],
+ ['teal',a('Orthodontics and GERD','การจัดฟันและ GERD'),a('Sources for two risk-factor notes','แหล่งอ้างอิงของปัจจัยเสี่ยง 2 ข้อ'),'src6',[
+  'Obstructive sleep apnea: what is an orthodontist’s role? Kazmierski RH, Prog Orthod 2024;25:21. '+lnk('https://doi.org/10.1186/s40510-024-00524-4','doi:10.1186/s40510-024-00524-4'),
+  'Association between orthodontic treatment and upper airway changes in children assessed with CBCT: a systematic review. Abdalla Y, Sonnesen L, J Oral Rehabil 2024;51:2195-2208. '+lnk('https://doi.org/10.1111/joor.13797','doi:10.1111/joor.13797'),
+  'Computational fluid dynamics analysis of the respiratory function of orthodontic patients: a scoping review. Gianoni-Capenakas S et al., BMC Med Imaging 2026;26. '+lnk('https://doi.org/10.1186/s12880-026-02217-2','doi:10.1186/s12880-026-02217-2'),
+  'Association between obstructive sleep apnea and gastroesophageal reflux disease: a systematic review and meta-analysis. El Hage Chehade N et al., J Gastroenterol Hepatol 2023;38:1244-1251. '+lnk('https://doi.org/10.1111/jgh.16245','doi:10.1111/jgh.16245'),
+  'Association between obstructive sleep apnea and reflux disease: a systematic review and meta-analysis. Zeng X et al., Nat Sci Sleep 2025;17:2165-2183. '+lnk('https://doi.org/10.2147/NSS.S535962','doi:10.2147/NSS.S535962')]],
  ['sky',a('Lecture slides','สไลด์บรรยาย'),a('OSA symptoms and consequences','อาการและผลที่ตามมาของ OSA'),'src5',[
   'Impact of obstructive sleep apnea (OSA): impact on health and overview of management in adults. Sawanyawisuth K, Department of Medicine, Faculty of Medicine, Khon Kaen University; KKU lecture 2025 (slide deck; the symptom list is slide 32, with slides 33–36 and 10 for the notes).']],
  ['amber',a('Trials and drug labels','การศึกษาและฉลากยา'),a('Cited in the complications and medicines lines','ที่อ้างถึงในข้อความเรื่องภาวะแทรกซ้อนและยา'),'src3',[
