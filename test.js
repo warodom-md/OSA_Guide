@@ -15,7 +15,7 @@ const ctx = vm.createContext({ document, window: { scrollTo() {}, scrollY: 0, pr
 vm.runInContext(code + `
 ;globalThis.__T={GROUPS,TX,SCR,PSGTEST,PSGDEF,COMPL,AASM_DX,AASM_PAP,AASM_OA,AASM_SURG,AASM_FU,THAIABOUT,STOPQ,ESSQ,ESSOPT,BERQ,PF,UI,CHANGELOG,DONATE,
  HAND,handoutHtml,handoutText,handModal,PF2,VERSION,thaiDate,changelogModal,NEWB,bodyOut,bmiOf,fillStopFromBody,resetAll,saveAll,loadAll,routePrompt,GRP,TXMETA,COMPARE,FLOW,fmt,vCompl,psgNums,psgOut,stopRisk,essRes,berRes,papOut,buildSummary,sendToScores,vCheck,vScore,vPsg,vTx,vSrc,strip,summaryModal,donateModal,
- set:(o)=>{if('body'in o)body=o.body;if('psg'in o)psg=o.psg;if('stop'in o)stop=o.stop;if('sb'in o)sbMod=o.sb;if('kku'in o)sbKku=o.kku;if('ess'in o)ess=o.ess;if('ber'in o)ber=o.ber;if('pap'in o)pap=o.pap;if('checks'in o)checks=o.checks;if('lang'in o)lang=o.lang;if('tab'in o)tab=o.tab;if('flt'in o)txFlt=o.flt;},
+ set:(o)=>{if('body'in o)body=o.body;if('psg'in o)psg=o.psg;if('stop'in o)stop=o.stop;if('sb'in o)sbMod=o.sb;if('kku'in o)sbKku=o.kku;if('ess'in o)ess=o.ess;if('ber'in o)ber=o.ber;if('pap'in o)pap=o.pap;if('checks'in o)checks=o.checks;if('lang'in o)lang=o.lang;if('tab'in o)tab=o.tab;if('flt'in o)txFlt=o.flt;if('det'in o)showDet=o.det;},
  get:()=>({stop,ber,fromCheck,checks,body,psg,pap,sbMod,sbKku}),render};`, ctx);
 const T = ctx.__T;
 
@@ -229,6 +229,16 @@ T.set({ lang: 'en', checks: { cm1: 1, cm16: 1 } }); const cv = T.vCheck();
 ok(/Heart and blood vessels/.test(cv) && /Airway, jaw and family/.test(cv) && /data-ck="cm1" checked/.test(cv) && /data-ck="cm16" checked/.test(cv), 'grouped list keeps the original keys, so saved ticks still show');
 ok(subs.every(([st, ix]) => ix.every(i => cv.indexOf('data-ck="cm' + i + '"') > 0)), 'every risk factor is still rendered');
 T.set({ checks: {} });
+
+// ---- Show details button: titles only by default
+T.set({ lang: 'en', checks: {}, det: false });
+const cvOff = T.vCheck();
+ok(/data-act="details"[^>]*aria-pressed="false"/.test(cvOff) && />Show details</.test(cvOff) && /class="nodet"/.test(cvOff), 'details off: button says Show details and the list is marked titles-only');
+T.set({ det: true });
+const cvOn = T.vCheck();
+ok(/aria-pressed="true"/.test(cvOn) && />Hide details</.test(cvOn) && !/class="nodet"/.test(cvOn), 'details on: button says Hide details and the notes are shown');
+T.set({ lang: 'th' }); ok(/แสดงรายละเอียด|ซ่อนรายละเอียด/.test(T.vCheck()), 'details button is bilingual');
+T.set({ lang: 'en', det: false });
 
 // ---- every tab renders in both languages without errors or stray tokens
 for (const lg of ['en', 'th']) for (const tb of ['check', 'score', 'psg', 'tx', 'compl', 'src']) {

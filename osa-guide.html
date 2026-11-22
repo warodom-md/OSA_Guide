@@ -95,6 +95,7 @@ details.b>summary .sm{display:flex;gap:10px;align-items:center;min-width:0;flex:
 .grp{display:flex;align-items:center;gap:8px;margin:18px 2px 0;font-weight:800;font-size:11px;line-height:1;font-family:inherit;color:var(--mu);letter-spacing:.06em;text-transform:uppercase}.grp::after{content:'';flex:1;border-top:1px solid var(--bd)}
 .jump{position:sticky;top:var(--navh,56px);z-index:25;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 0;margin:8px 0 0;background:var(--bg)}.jump::-webkit-scrollbar{display:none}
 .jump button{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--cd);background:var(--cb);color:var(--c);border-radius:999px;padding:5px 10px;font-weight:700;font-size:11px;line-height:1;font-family:inherit;cursor:pointer;white-space:nowrap}.jump .ico{width:13px;height:13px}
+.nodet label.ck small{display:none}
 .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.ctl .seg{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:var(--card)}.ctl .seg button{border:0;background:none;color:var(--mu);padding:6px 10px;font-weight:700;font-size:11px;font-family:inherit;cursor:pointer}.ctl .seg button.on{background:var(--ac);color:#fff}
 .flow{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0}@media(min-width:640px){.flow{grid-template-columns:repeat(3,1fr)}}
 .flow button{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--cd);background:var(--cb);color:var(--c);border-radius:10px;padding:8px 10px;font-weight:700;font-size:12px;line-height:1.25;font-family:inherit;cursor:pointer}.flow button small{font-weight:500;font-size:10.5px;color:var(--tx);opacity:.85}
@@ -131,7 +132,7 @@ const DONATE={qr:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAQDAwQ
  th:{btn:'สนับสนุน',title:'สนับสนุนคู่มือนี้',close:'ปิด',alt:'QR พร้อมเพย์สำหรับสนับสนุนผู้พัฒนา',intro:'คู่มือนี้ใช้ได้ฟรี หากเป็นประโยชน์ต่อการทำงาน สามารถสนับสนุนการพัฒนาได้โดยสแกน QR พร้อมเพย์นี้ด้วยแอปธนาคาร',scan:'สแกนด้วยแอปธนาคารของไทย (พร้อมเพย์ / Thai QR Payment)',note:'การสนับสนุนเป็นความสมัครใจ และไม่มีผลต่อเนื้อหาของคู่มือ'}};
 const HEART='<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>';
 let donateOpen=false;
-let handOpen=false,handLang='en',confirmNew=false,body={},summaryOpen=false,pap={},fromCheck=null,sbKku=false,sbMod=false,lang='en',tab='check',stop={},ess=Array(8).fill(null),checks={},psg={},openSet=new Set(['compl','sx','stop','psgin','map','src0','src1','src2','src3','src4','src6','src7','src8']),modal=null;
+let showDet=false,handOpen=false,handLang='en',confirmNew=false,body={},summaryOpen=false,pap={},fromCheck=null,sbKku=false,sbMod=false,lang='en',tab='check',stop={},ess=Array(8).fill(null),checks={},psg={},openSet=new Set(['compl','sx','stop','psgin','map','src0','src1','src2','src3','src4','src6','src7','src8']),modal=null;
 try{lang=localStorage.getItem('osa-lang')||'en';checks=JSON.parse(localStorage.getItem('osa-checks')||'{}')}catch(e){}
 const t=o=>o[lang]||o.en;
 const save=()=>{try{localStorage.setItem('osa-checks',JSON.stringify(checks));localStorage.setItem('osa-lang',lang)}catch(e){}};
@@ -455,7 +456,8 @@ const thaiDate=d=>{const m=/^(\w+) (\d+), (\d{4})$/.exec(d);return m&&TH_MONTHS[
 /* one entry per day, newest first; a new day gets a new version (see the Bronchodilator Guide) */
 const CHANGELOG=[
  {version:'1.2.0',date:'November 23, 2026',
-  features:[a("Every sign on examination in the Checklist now ends with its sources (Thai guideline p. 7 and PubMed papers), listed in full under Sources > Signs on examination. Where the evidence is weak or conflicting (tonsil grade, high-arched palate, nasal obstruction) the note says so; scalloped tongue is still N/A.","อาการแสดงจากการตรวจทุกข้อในเช็กลิสต์มีแหล่งอ้างอิงต่อท้าย (แนวทางไทยหน้า 7 และงานวิจัยจาก PubMed) และมีรายการเต็มใน แหล่งอ้างอิง > อาการแสดงจากการตรวจ ข้อที่หลักฐานอ่อนหรือขัดแย้ง (เกรดทอนซิล เพดานปากสูง จมูกอุดตัน) ระบุไว้ในหมายเหตุ ส่วนขอบลิ้นเป็นรอยฟันยัง N/A"),
+  features:[a("New \"Show details\" button on the Checklist. By default each choice shows only its title (for example \"Excessive daytime sleepiness\"); the button shows or hides the notes and sources under each one, and remembers your choice.","เพิ่มปุ่ม \"แสดงรายละเอียด\" ในเช็กลิสต์ ค่าเริ่มต้นแสดงเฉพาะชื่อข้อ (เช่น \"ง่วงนอนมากตอนกลางวัน\") ปุ่มนี้แสดงหรือซ่อนหมายเหตุและแหล่งอ้างอิงใต้แต่ละข้อ และจำค่าที่เลือกไว้"),
+   a("Every sign on examination in the Checklist now ends with its sources (Thai guideline p. 7 and PubMed papers), listed in full under Sources > Signs on examination. Where the evidence is weak or conflicting (tonsil grade, high-arched palate, nasal obstruction) the note says so; scalloped tongue is still N/A.","อาการแสดงจากการตรวจทุกข้อในเช็กลิสต์มีแหล่งอ้างอิงต่อท้าย (แนวทางไทยหน้า 7 และงานวิจัยจาก PubMed) และมีรายการเต็มใน แหล่งอ้างอิง > อาการแสดงจากการตรวจ ข้อที่หลักฐานอ่อนหรือขัดแย้ง (เกรดทอนซิล เพดานปากสูง จมูกอุดตัน) ระบุไว้ในหมายเหตุ ส่วนขอบลิ้นเป็นรอยฟันยัง N/A"),
    a("Checked the Thai guideline 2025 (p. 7): it now sources snoring, witnessed apnoeas, gasping or choking, restless sleep, sleepiness and unrefreshing sleep. Night sweats, fatigue, pseudo-PND and breathlessness are not in it; fatigue and night sweats stay N/A.","ตรวจแนวทางไทย 2568 (หน้า 7) แล้ว: ใช้อ้างอิงอาการกรน หยุดหายใจที่มีคนเห็น สะดุ้งตื่น/หายใจเฮือก/สำลัก นอนกระสับกระส่าย ง่วงกลางวัน และนอนแล้วไม่สดชื่น ส่วนเหงื่อออกกลางคืน อ่อนเพลีย อาการคล้าย PND และหอบเหนื่อยไม่มีในแนวทาง อ่อนเพลียและเหงื่อออกกลางคืนยัง N/A"),
    a("Pseudo-PND and breathlessness now cite the June 2026 KKU lecture (slides 44–45), marked as expert opinion because the slides give no published reference. Gasping or choking, restless sleep or night sweats, unrefreshing sleep and fatigue are still N/A: the lecture does not cover them.","อาการตื่นหอบคล้าย PND และหอบเหนื่อยอ้างอิงสไลด์บรรยาย KKU มิถุนายน 2569 (สไลด์ 44–45) ระบุว่าเป็นความเห็นผู้เชี่ยวชาญเพราะสไลด์ไม่มีเอกสารอ้างอิง ส่วนสะดุ้งตื่นหายใจเฮือก นอนไม่สนิท/เหงื่อออก นอนแล้วไม่สดชื่น และอ่อนเพลีย ยัง N/A เพราะสไลด์ไม่ครอบคลุม"),
    a("Added two papers cited in the June 2026 lecture, checked on PubMed: Wu 2019 (GERD and OSA, pooled OR 1.75) and Limsirorat 2025 (OSA in 76 of 81 patients with unexplained dizziness, Khon Kaen).","เพิ่มงานวิจัย 2 เรื่องที่อ้างในสไลด์บรรยายมิถุนายน 2569 ซึ่งตรวจสอบกับ PubMed แล้ว: Wu 2019 (GERD กับ OSA pooled OR 1.75) และ Limsirorat 2025 (OSA 76 จาก 81 รายที่เวียนศีรษะโดยไม่ทราบสาเหตุ ขอนแก่น)"),
@@ -578,8 +580,8 @@ function psgNums(){
 }
 const SEVC=['emerald','amber','orange','rose'];
 const LS='osa-state';
-function saveAll(){try{localStorage.setItem(LS,JSON.stringify({checks,stop,sbMod,sbKku,ess,ber,psg,pap,body}))}catch(e){}}
-function loadAll(){try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(!s)return;checks=s.checks||{};stop=s.stop||{};sbMod=!!s.sbMod;sbKku=!!s.sbKku;if(Array.isArray(s.ess)&&s.ess.length===8)ess=s.ess;if(Array.isArray(s.ber)&&s.ber.length===9)ber=s.ber;psg=s.psg||{};pap=s.pap||{};body=s.body||{}}catch(e){}}
+function saveAll(){try{localStorage.setItem(LS,JSON.stringify({checks,stop,sbMod,sbKku,ess,ber,psg,pap,body,showDet}))}catch(e){}}
+function loadAll(){try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(!s)return;checks=s.checks||{};stop=s.stop||{};sbMod=!!s.sbMod;sbKku=!!s.sbKku;if(Array.isArray(s.ess)&&s.ess.length===8)ess=s.ess;if(Array.isArray(s.ber)&&s.ber.length===9)ber=s.ber;psg=s.psg||{};pap=s.pap||{};body=s.body||{};showDet=!!s.showDet}catch(e){}}
 function resetAll(){checks={};stop={};sbMod=false;sbKku=false;ess=Array(8).fill(null);ber=Array(9).fill(null);psg={};pap={};body={};fromCheck=null;confirmNew=false;saveAll()}
 function strip(){
  const chips=[];const anyStop=Object.values(stop).some(Boolean);
@@ -733,7 +735,7 @@ function vCheck(){
   else if(night+day+sg+cm>=3){c='indigo';msg=t(a('A few features: consider STOP-Bang and Epworth to decide on testing.','พบบางข้อ: พิจารณาทำ STOP-Bang และ Epworth เพื่อตัดสินใจส่งตรวจ'))}
   else{c='slate';msg=t(a('Few features ticked: this alone neither rules OSA in nor out.','ติ๊กน้อยข้อ: ข้อมูลนี้อย่างเดียวไม่ได้ยืนยันหรือตัด OSA'))}
  }
- return `<div class="res ${c}" style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><div><b>${tot}/${all}</b> ${t(a('items ticked','ข้อที่ติ๊ก'))}<small>${msg}</small></div><div style="display:flex;flex-direction:column;gap:6px;flex:0 0 auto"><button class="btn" data-act="tostop" style="color:var(--ac);border-color:var(--ac)" title="${t(a('Copy matching ticks into STOP-Bang and Berlin','คัดลอกข้อที่ตรงไปยัง STOP-Bang และ Berlin'))}">${t(a('Use in scores →','ใช้ในคะแนน →'))}</button><button class="btn" data-act="clear">${t(UI.reset)}</button></div></div>`+bl;
+ return `<div class="res ${c}" style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><div><b>${tot}/${all}</b> ${t(a('items ticked','ข้อที่ติ๊ก'))}<small>${msg}</small></div><div style="display:flex;flex-direction:column;gap:6px;flex:0 0 auto"><button class="btn" data-act="tostop" style="color:var(--ac);border-color:var(--ac)" title="${t(a('Copy matching ticks into STOP-Bang and Berlin','คัดลอกข้อที่ตรงไปยัง STOP-Bang และ Berlin'))}">${t(a('Use in scores →','ใช้ในคะแนน →'))}</button><button class="btn" data-act="clear">${t(UI.reset)}</button></div></div>`+'<div class="ctl" style="justify-content:flex-end"><button class="btn" data-act="details" aria-pressed="'+showDet+'"'+(showDet?' style="color:var(--ac);border-color:var(--ac)"':'')+'>'+t(showDet?a('Hide details','ซ่อนรายละเอียด'):a('Show details','แสดงรายละเอียด'))+'</button></div><div class="'+(showDet?'':'nodet')+'">'+bl+'</div>';
 }
 function berBlock(){
  const r=berRes();
@@ -1030,6 +1032,7 @@ document.addEventListener('click',e=>{
  else if(ac==='expandall'){GRP.flatMap(g=>g[1]).forEach(k=>openSet.add(k))}
  else if(ac==='collapseall'){GRP.flatMap(g=>g[1]).forEach(k=>openSet.delete(k));openSet.delete('map')}
  else if(ac==='clear'){checks={};save()}
+ else if(ac==='details'){showDet=!showDet;saveAll()}
  render();
 });
 document.addEventListener('change',e=>{
